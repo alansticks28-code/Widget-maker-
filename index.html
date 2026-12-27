@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Widget Maker</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="A website for designing custom widgets at any size. Add text, shapes, photos, counters, clocks and countdowns, remove plain photo backgrounds, and manage saved designs.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffffff;--card:#fff;--ink:#14203a;--line:#d3dbea;color-scheme:light}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+a{color:inherit}header a{text-decoration:none}header b{font-size:20px;margin-right:auto}
+main,footer{max-width:640px;margin:auto;padding:18px 16px}h1{font-size:34px;line-height:1.1;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,input,select,.btn{font:inherit;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;max-width:100%}
+.btn,.main{background:#2b55d0;color:#fff;border:0;text-decoration:none;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}label{display:grid;gap:3px;min-width:0}input{width:100%;min-width:0}
+.cv{position:relative;overflow:hidden;border-radius:24px;container-type:inline-size;background-size:cover;background-position:center;margin:auto;max-width:100%;border:1px solid var(--line)}
+.el{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-wrap;overflow:hidden;font-weight:800;line-height:1.15;user-select:none;background:center/contain no-repeat}
+.edit .el{touch-action:none;cursor:move}.sel{outline:2px dashed #ffb020}[hidden]{display:none!important}
+.logo{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-right:.35em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Crect%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%23ef4056%22/%3E%3Crect%20x%3D%2211%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%232fbf71%22/%3E%3Crect%20y%3D%2211%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%233f7cf0%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%222%22%20fill%3D%22%23ffc83d%22/%3E%3C/svg%3E") center/contain}
+h1 .logo{width:.8em;height:.8em}header{border-bottom:4px solid;border-image:linear-gradient(90deg,#ef4056 25%,#ffc83d 0 50%,#2fbf71 0 75%,#3f7cf0 0) 1}
+h1{color:#2b55d0}main{position:relative;z-index:1}section{background:#fff;border:2px solid #d3dbea;border-radius:22px;padding:4px 18px 18px;margin-bottom:22px;box-shadow:0 6px 20px #14203a1a;scroll-margin-top:110px}
+#deco{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}footer{position:relative;z-index:1;background:#fffffff2;border-radius:16px}#deco div{position:absolute;width:110px;height:110px;border-radius:26px;color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;opacity:.45}
+summary{cursor:pointer;font-size:22px;font-weight:800;color:#2b55d0;padding-top:14px}.pe{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;border:2px solid #d3dbea;border-radius:14px;padding:10px}.edit{touch-action:none}.over{position:fixed;inset:0;z-index:20;background:#fff;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 24px;text-align:center}.over .cv{margin-bottom:16px}#crw{position:relative;display:inline-block;touch-action:none;overflow:hidden}#cri{display:block;max-width:100%;max-height:55vh;user-select:none}#crs{position:absolute;border:2px dashed #fff;box-shadow:0 0 0 999px #0008;pointer-events:none}#las{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#line{fill:#ffffff33;stroke:#ff2d6f;stroke-width:3;vector-effect:non-scaling-stroke}#crs::before,#crs::after{content:"";position:absolute;width:18px;height:18px;border:4px solid #fff}#crs::before{left:0;top:0;border-right:0;border-bottom:0}#crs::after{right:0;bottom:0;border-left:0;border-top:0}</style></head><body>
+<div id="deco" aria-hidden="true"><div style="left:-30px;top:100px;background:#ef4056;transform:rotate(-12deg)">10:09</div><div style="right:-35px;top:190px;background:#2fbf71;transform:rotate(10deg)">12<br>days</div><div style="left:3%;top:52%;background:#ffc83d;transform:rotate(8deg)">★</div><div style="right:2%;top:60%;background:#3f7cf0;transform:rotate(-9deg)">+1</div><div style="left:14%;bottom:-30px;background:#8a4fd0;transform:rotate(-6deg)">To do<br>✓✓</div><div style="right:16%;bottom:-25px;background:#ff7a30;transform:rotate(12deg)">☀ 72°</div></div>
+<header><b><span class="logo"></span>Widget Maker</b><a href="#home">Home</a><a href="#widgets">My widgets</a><a href="#about">About</a><a href="#help">Help</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></header>
+<main>
+<section id="home"><h1><span class="logo"></span>Design a widget that’s all yours</h1><p>Start with a blank canvas at any size. Add your photos, words, counters and clocks.</p><a class="btn" href="#new">+ Make New Widget</a> <button id="inst">Add to Home Screen</button><p id="im" role="status"></p></section>
+<section id="widgets"><h1><span class="logo"></span>My widgets</h1><p><a class="btn" href="#new">+ Make New Widget</a></p><p id="empty">Nothing here yet. Make your first widget.</p><div id="gal" class="grid"></div></section>
+<section id="new"><h1><span class="logo"></span>New widget</h1><div class="form"><label>Name<input id="nn" placeholder="My widget"></label><label>Color<input id="nc" type="color" value="#2b3f73"></label><label>Width<input id="nw" type="number" value="400" min="50" max="2000"></label><label>Height<input id="nh" type="number" value="400" min="50" max="2000"></label></div><button id="create" class="main">Create widget</button></section>
+<section id="edit"><div class="row"><a href="#widgets">Back to my widgets</a></div><div id="cv" class="cv"></div>
+<div id="apps" class="row"></div><div id="tools"><div class="row"><button id="zin" class="main">Zoom in +</button><button id="zout" class="main">Zoom out −</button><button id="rl" class="main">Rotate ↺</button><button id="lk" class="main">Link app</button><button id="rr" class="main">Rotate ↻</button></div><div class="row" id="add"></div>
+<div class="card"><strong>Saved colors</strong><label>Tap a color to use it as<select id="use"><option value="c">Item color</option><option value="c2">Item second color</option><option value="bc">Item border</option><option value="bg">Widget color</option><option value="bg2">Widget second color</option><option value="wbc">Widget border</option></select></label><div id="sw" class="row"></div></div>
+<div id="props" class="form">
+<div data-f="img" class="pe"><strong style="grid-column:1/-1">Photo editor</strong><label>Photo from gallery<input id="img" type="file" accept="image/*"></label><button id="adobe" class="main">Adobe Express remove background</button><label>Adobe API key<input id="ak" autocomplete="off"></label><button id="aks">Save key</button><p id="am" style="grid-column:1/-1;margin:0"></p><button id="cut">Quick remove (plain backgrounds)</button><button id="crop" class="main">Crop photo</button><label>Removal strength<input id="tol" type="range" min="5" max="120" value="40"></label><button id="undo">Restore photo</button>
+<label>Brightness<input id="br" type="range" min="30" max="200"></label><label>Contrast<input id="ct" type="range" min="30" max="200"></label><label>Color strength<input id="sa" type="range" min="0" max="200"></label><label>Blur<input id="bl" type="range" min="0" max="10"></label><button id="flip">Flip</button><button id="fill">Fit or fill</button>
+<label>Dark tone<input id="t1" type="color" value="#14203a"></label><label>Light tone<input id="t2" type="color" value="#ffc83d"></label><button id="duo">Apply two-tone</button></div>
+<label>Border color<input id="bc" type="color"></label><label>Border size<input id="bw" type="range" min="0" max="8" step="0.5"></label><label data-f="c2">Second color<input id="c2" type="color"></label>
+<label data-f="text">Text<input id="text"></label><label>Link to an app (paste its link)<input id="url" type="url" placeholder="youtube.com"></label><label data-f="v">Count<input id="v" type="number"></label><label data-f="date">Date<input id="date" type="date"></label><label data-f="c">Color<input id="c" type="color"></label>
+<label data-f="wd">Width<input id="w" type="range" min="3" max="100"></label><label>Height<input id="h" type="range" min="3" max="100"></label><label data-f="s">Text size<input id="s" type="range" min="2" max="50"></label><label data-f="r">Roundness<input id="r" type="range" min="0" max="50"></label><label>Rotate<input id="a" type="range" min="-180" max="180"></label><label>See-through<input id="o" type="range" min="10" max="100"></label>
+<button id="dup">Duplicate item</button><button id="front">Bring to front</button><button id="del">Delete item</button></div>
+<h2>Widget settings</h2><div class="form"><label>Name<input id="name"></label><label>Color<input id="bg" type="color"></label><label>Second color<input id="bg2" type="color"></label><label>Border color<input id="wbc" type="color"></label><label>Border size<input id="wbw" type="range" min="0" max="8" step="0.5"></label><label>Width<input id="W" type="number" min="50" max="2000"></label><label>Height<input id="H" type="number" min="50" max="2000"></label><label>Background photo<input id="bgimg" type="file" accept="image/*"></label><button id="nobg">Remove background photo</button></div></div>
+<button id="mode" class="main">Use widget</button> <button id="see" class="main">Preview</button></section>
+<section id="about"><details><summary><span class="logo"></span>About</summary><p>Widget Maker was created by <strong>Alan</strong>, who wanted one place to build any look of widget from a blank canvas. The idea began as a game stat counter and grew into a full widget studio.</p><p>Pick your size, add your photos and colors, and make something that’s yours.</p></details></section>
+<section id="help"><details><summary><span class="logo"></span>Help</summary><p>Press Make New Widget, choose a size, then add items and drag them into place. Press Use widget to make counters count when tapped.</p><p>Remove background works best on photos with one plain background color.</p><p>Widgets work inside this website. They can’t be placed on a phone’s Home Screen on their own.</p></details></section>
+<section id="faq"><details><summary><span class="logo"></span>FAQ</summary><p><strong>Do I need an account?</strong><br>No. You can start making widgets right away.</p><p><strong>Where are my widgets saved?</strong><br>In your browser, on the device you made them on.</p><p><strong>Can I use my own photos?</strong><br>Yes. Add a Photo item or set a background photo.</p><p><strong>Can I put a widget on my Home Screen?</strong><br>Not on its own. Widgets work inside this website.</p></details></section>
+<section id="contact"><details><summary><span class="logo"></span>Contact</summary><p>Questions or ideas? Email <a href="mailto:alansticks28@gmail.com">alansticks28@gmail.com</a>.</p></details></section>
+<section id="privacy"><details><summary><span class="logo"></span>Privacy</summary><p>Widgets and photos are saved in your own browser. This site’s code doesn’t send them anywhere. The hosting company may record visits.</p></details></section>
+<section id="terms"><details><summary><span class="logo"></span>Terms</summary><p>Use photos you have permission to use. Designs are stored only on your device and can be lost if browser data is cleared.</p></details></section>
+<p id="note" role="status"></p></main>
+<div id="pv" class="over" hidden><h2>Preview</h2><div id="pvc" class="cv"></div><button id="pvx">Close</button></div>
+<div id="cr" class="over" hidden><h2>Crop</h2><p id="crh"></p><div class="row"><button id="mc">Crop box</button><button id="ml">Trace cutout</button><button id="sq">Square</button></div><div id="crw"><img id="cri" alt="Photo being cropped" draggable="false"><div id="crs"></div><svg id="las" viewBox="0 0 1 1" preserveAspectRatio="none"><polyline id="line"/></svg></div><div class="row"><button id="crok" class="main">Apply</button><button id="crx">Cancel</button></div></div>
+<footer><span class="logo"></span>© 2026 Widget Maker. <a href="#privacy">Privacy</a> <a href="#terms">Terms</a></footer>
+<script>
+const $=i=>document.getElementById(i),KEY='widgets3',orig=new Map();
+let all=[],w=null,sel=null,edit=true;
+try{all=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+all.forEach((x,i)=>{x.id=x.id||'a'+i;x.W=x.W||400;x.H=x.H||Math.round(400/(x.shape||1))});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(all));$('note').textContent=''}catch(e){$('note').textContent='Couldn’t save. Storage may be full or blocked. Try a smaller or fewer photos.'}}
+const size=v=>Math.min(2000,Math.max(50,+v||400));
+function label(e){if(e.k==='text')return e.text;if(e.k==='count')return e.v;if(e.k==='clock')return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(e.k==='days'){if(!e.date)return'Pick date';const n=Math.round((new Date(e.date+'T00:00')-new Date().setHours(0,0,0,0))/864e5);return Math.abs(n)+(n<0?' days ago':' days')}return e.k==='pic'&&!e.img?'Add photo':''}
+function paint(x,cv){cv.style.cssText=`width:${x.W}px;aspect-ratio:${x.W}/${x.H};background-color:${x.bg};${x.img?`background-image:url(${x.img});background-position:${x.bx??50}% ${x.by??50}%;${x.bz>100?`background-size:${x.bz}%`:''}`:x.bg2?`background-image:linear-gradient(135deg,${x.bg},${x.bg2})`:''}`;
+cv.replaceChildren(...x.els.map(e=>{const d=document.createElement('div');d.className='el'+(e===sel&&edit?' sel':'');
+d.style.cssText=`left:${e.x}%;top:${e.y}%;width:${e.w}%;height:${e.h}%;font-size:${e.s}cqw;color:${e.c};border-radius:${e.r}%;transform:rotate(${e.a||0}deg);opacity:${(e.o||100)/100}`;
+if(e.k!=='pic'&&e.k!=='box'){d.style.left=(e.x+e.w/2)+'%';d.style.width='max-content';d.style.whiteSpace='pre';d.style.overflow='visible';d.style.transform=`translateX(-50%) rotate(${e.a||0}deg)`}if(e.k==='box'){d.style.backgroundColor=e.c;if(e.c2)d.style.backgroundImage=`linear-gradient(135deg,${e.c},${e.c2})`}if(e.k==='pic'){d.style.filter=`brightness(${e.br??100}%) contrast(${e.ct??100}%) saturate(${e.sa??100}%) blur(${e.bl||0}px)`;if(e.flip)d.style.transform+=' scaleX(-1)';if(e.fill)d.style.backgroundSize='cover'}if(e.img&&e.k==='pic')d.style.backgroundImage=`url(${e.img})`;if(e.c2&&e.c2!==e.c&&e.k!=='pic'&&e.k!=='box'){d.style.backgroundImage=`linear-gradient(135deg,${e.c},${e.c2})`;d.style.webkitBackgroundClip='text';d.style.backgroundClip='text';d.style.color='transparent'}
+if(e.bw)d.style.border=`${e.bw}cqw solid ${e.bc||'#14203a'}`;d.textContent=label(e);d.data=e;if(e.k!=='pic'&&e.k!=='box')d.classList.add('txt');return d}));
+if(x.wbw)cv.style.border=`${x.wbw}cqw solid ${x.wbc||'#14203a'}`;requestAnimationFrame(()=>fit(cv))}
+function fit(cv){const W=cv.clientWidth;if(!W)return;cv.querySelectorAll('.txt').forEach(d=>{d.style.fontSize=d.data.s+'cqw';if(d.offsetWidth>W*.96)d.style.fontSize=d.data.s*W*.96/d.offsetWidth+'cqw'})}
+function draw(){paint(w,$('cv'));links();$('cv').classList.toggle('edit',edit);$('tools').hidden=!edit;$('props').hidden=!sel;
+$('cv').onpointerdown=ev=>{if(!ev.isPrimary)return;const cv=$('cv'),R=cv.getBoundingClientRect(),i=[...cv.children].indexOf(ev.target),e=w.els[i],d=ev.target;
+if(!edit){if(e&&e.k==='count'){e.v++;d.textContent=e.v;save()}return}
+[...cv.children].forEach(n=>n.classList.toggle('sel',n===d));fill(e||null);
+if(!e&&!w.img)return;const sx=ev.clientX,sy=ev.clientY,ox=e?e.x:w.bx??50,oy=e?e.y:w.by??50;
+const move=m=>{if(!m.isPrimary||pinch)return;const dx=(m.clientX-sx)/R.width*100,dy=(m.clientY-sy)/R.height*100;
+if(e){const T=e.k!=='pic'&&e.k!=='box';e.x=Math.min(T?100-e.w/2:97,Math.max(T?-e.w/2:3-e.w,ox+dx));e.y=Math.min(97,Math.max(3-e.h,oy+dy));d.style.left=(T?e.x+e.w/2:e.x)+'%';d.style.top=e.y+'%'}else{w.bx=Math.min(100,Math.max(0,ox-dx));w.by=Math.min(100,Math.max(0,oy-dy));cv.style.backgroundPosition=`${w.bx}% ${w.by}%`}};
+const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);save()};
+addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}}
+const keys=['text','v','date','c','c2','w','h','s','r','a','o','br','ct','sa','bl','bc','bw'],base={bc:'#14203a',o:100,br:100,ct:100,sa:100};
+function pick(e){fill(e);draw()}
+function fill(e){sel=e;$('props').hidden=!e;if(e)$('url').value=e.url||'';if(e){for(const k of keys)$(k).value=e[k]??(k==='c2'?e.c:base[k]||0);$('img').value='';
+const show={text:e.k==='text',v:e.k==='count',date:e.k==='days',c:e.k!=='pic',s:!['pic','box'].includes(e.k),r:1,c2:e.k!=='pic',wd:['pic','box'].includes(e.k),img:e.k==='pic'};
+document.querySelectorAll('[data-f]').forEach(n=>n.hidden=!show[n.dataset.f])}}
+for(const k of keys)$(k).oninput=ev=>{if(!sel)return;sel[k]=['text','date','c','c2','bc'].includes(k)?ev.target.value:+ev.target.value;save();draw()};
+for(const [k,t] of [['text','Text'],['box','Shape'],['pic','Photo'],['count','Counter'],['clock','Clock'],['days','Countdown']]){const b=document.createElement('button');b.textContent='+ '+t;b.onclick=()=>{const e={k,x:20,y:30,w:60,h:k==='pic'?45:25,s:10,c:k==='box'?'#ef4056':'#ffffff',r:0,text:'Your text',v:0,date:'',img:''};w.els.push(e);save();pick(e)};$('add').append(b)}
+function load(file,done){if(!file)return;const u=typeof file==='string'?file:URL.createObjectURL(file),i=new Image();i.onload=()=>{const s=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);done(c.toDataURL('image/webp',.8));URL.revokeObjectURL(u);save();draw()};i.onerror=()=>$('note').textContent='That photo couldn’t be opened. Try a JPG or PNG.';i.src=u}
+$('img').onchange=ev=>{const e=sel;load(ev.target.files[0],d=>e.img=d)};
+$('cut').onclick=()=>{const e=sel;if(!e||!e.img)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),W=c.width=i.width,H=c.height=i.height,g=c.getContext('2d');g.drawImage(i,0,0);const im=g.getImageData(0,0,W,H),p=im.data,t=+$('tol').value,base=[p[0],p[1],p[2]],seen=new Uint8Array(W*H),q=[];
+const add=n=>{if(!seen[n]){seen[n]=1;q.push(n)}};for(let x=0;x<W;x++){add(x);add((H-1)*W+x)}for(let y=0;y<H;y++){add(y*W);add(y*W+W-1)}
+while(q.length){const n=q.pop(),o=n*4;if(Math.hypot(p[o]-base[0],p[o+1]-base[1],p[o+2]-base[2])>t)continue;p[o+3]=0;const x=n%W;if(x)add(n-1);if(x<W-1)add(n+1);if(n>=W)add(n-W);if(n<W*(H-1))add(n+W)}
+g.putImageData(im,0,0);if(!orig.has(e))orig.set(e,e.img);e.img=c.toDataURL('image/webp',.9);save();draw()};i.src=e.img};
+$('undo').onclick=()=>{if(orig.has(sel)){sel.img=orig.get(sel);save();draw()}};
+$('flip').onclick=()=>{sel.flip=!sel.flip;save();draw()};
+$('fill').onclick=()=>{sel.fill=!sel.fill;save();draw()};
+$('duo').onclick=()=>{const e=sel;if(!e||!e.img)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);const im=g.getImageData(0,0,c.width,c.height),p=im.data,[a,b]=['t1','t2'].map(k=>[1,3,5].map(n=>parseInt($(k).value.slice(n,n+2),16)));
+for(let n=0;n<p.length;n+=4){const l=(.3*p[n]+.59*p[n+1]+.11*p[n+2])/255;for(let j=0;j<3;j++)p[n+j]=a[j]+(b[j]-a[j])*l}
+g.putImageData(im,0,0);if(!orig.has(e))orig.set(e,e.img);e.img=c.toDataURL('image/webp',.9);save();draw()};i.src=orig.get(e)||e.img};
+$('see').onclick=()=>{const s=sel;sel=null;paint(w,$('pvc'));sel=s;$('pv').hidden=false};
+$('pvx').onclick=()=>$('pv').hidden=true;
+let box,target,trace=false,pts=[];
+const clamp=v=>Math.min(1,Math.max(0,v));
+function showBox(){Object.assign($('crs').style,{left:box.x*100+'%',top:box.y*100+'%',width:box.w*100+'%',height:box.h*100+'%'})}
+function cropMode(t){trace=t;pts=[];$('line').setAttribute('points','');$('crs').hidden=t;box={x:.08,y:.08,w:.84,h:.84};showBox();$('sq').hidden=t;$('crh').textContent=t?'Draw all the way around what you want to keep. Everything outside is removed.':'Drag a corner to resize, or drag inside to move.'}
+$('crop').onclick=()=>{if(!sel||!sel.img)return;target=sel;$('cri').src=sel.img;$('cr').hidden=false;cropMode(false)};
+$('mc').onclick=()=>cropMode(false);$('ml').onclick=()=>cropMode(true);
+$('sq').onclick=()=>{const i=$('cri'),s=Math.min(i.naturalWidth,i.naturalHeight)*.9;box={w:s/i.naturalWidth,h:s/i.naturalHeight};box.x=(1-box.w)/2;box.y=(1-box.h)/2;showBox()};
+$('crw').onpointerdown=ev=>{ev.preventDefault();const R=$('cri').getBoundingClientRect(),at=m=>[clamp((m.clientX-R.left)/R.width),clamp((m.clientY-R.top)/R.height)],[sx,sy]=at(ev),o={...box};
+let anchor=null,inside=sx>o.x&&sx<o.x+o.w&&sy>o.y&&sy<o.y+o.h;
+for(const [cx,ax] of [[o.x,o.x+o.w],[o.x+o.w,o.x]])for(const [cy,ay] of [[o.y,o.y+o.h],[o.y+o.h,o.y]])if(Math.hypot((sx-cx)*R.width,(sy-cy)*R.height)<34)anchor=[ax,ay];
+if(trace)pts=[[sx,sy]];
+const move=m=>{const [x,y]=at(m);if(trace){pts.push([x,y]);$('line').setAttribute('points',pts.join(' '));return}
+if(!anchor&&inside){box.x=Math.min(1-o.w,Math.max(0,o.x+x-sx));box.y=Math.min(1-o.h,Math.max(0,o.y+y-sy))}else{const [ax,ay]=anchor||[sx,sy];box={x:Math.min(x,ax),y:Math.min(y,ay),w:Math.abs(x-ax),h:Math.abs(y-ay)}}showBox()};
+const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
+addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)};
+$('crok').onclick=()=>{const i=$('cri'),nw=i.naturalWidth,nh=i.naturalHeight;let b=box;
+if(trace){if(pts.length<3)return;const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys);b={x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y}}
+const W=Math.round(b.w*nw),H=Math.round(b.h*nh);if(W<10||H<10)return;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+if(trace){g.beginPath();pts.forEach(([x,y],n)=>g[n?'lineTo':'moveTo']((x-b.x)*nw,(y-b.y)*nh));g.closePath();g.clip();target.r=0;target.fill=false}
+g.drawImage(i,b.x*nw,b.y*nh,W,H,0,0,W,H);if(!orig.has(target))orig.set(target,target.img);target.img=c.toDataURL('image/webp',.9);$('cr').hidden=true;save();draw()};
+$('crx').onclick=()=>$('cr').hidden=true;
+let colors=[];try{colors=JSON.parse(localStorage.getItem('wcolors'))||[]}catch(e){}
+function swatches(){$('sw').replaceChildren(...colors.map(c=>{const b=document.createElement('button');b.style.cssText=`background:${c};width:42px`;b.setAttribute('aria-label','Use color '+c);b.onclick=()=>{const t=$($('use').value);if(!sel&&['c','c2','bc'].includes(t.id)){$('note').textContent='Tap an item first.';return}t.value=c;t.dispatchEvent(new Event('input'))};return b}));if(!colors.length)$('sw').textContent='Colors you pick show up here.'}
+document.addEventListener('change',ev=>{if(ev.target.type==='color'){colors=[ev.target.value,...colors.filter(c=>c!==ev.target.value)].slice(0,16);try{localStorage.setItem('wcolors',JSON.stringify(colors))}catch(e){}swatches()}});
+swatches();
+addEventListener('hashchange',()=>{$('pv').hidden=$('cr').hidden=true});
+const fingers=new Map();let pinch=null;
+const span=()=>{const [a,b]=[...fingers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1},lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+$('cv').addEventListener('pointerdown',ev=>{if(ev.isPrimary)fingers.clear();if(!edit)return;fingers.set(ev.pointerId,ev);if(fingers.size===2)pinch={d:span(),e:sel,o:sel&&{...sel},z:w.bz||100}});
+addEventListener('pointermove',ev=>{if(!fingers.has(ev.pointerId))return;fingers.set(ev.pointerId,ev);if(!pinch||fingers.size<2)return;const k=span()/pinch.d,{e,o}=pinch;
+if(e){e.w=lim(o.w*k,3,200);e.h=lim(o.h*k,3,200);e.s=lim(o.s*k,2,80);e.x=o.x+(o.w-e.w)/2;e.y=o.y+(o.h-e.h)/2;const n=$('cv').children[w.els.indexOf(e)],T=e.k!=='pic'&&e.k!=='box';Object.assign(n.style,{left:(T?e.x+e.w/2:e.x)+'%',top:e.y+'%',height:e.h+'%',fontSize:e.s+'cqw'});if(!T)n.style.width=e.w+'%'}
+else if(w.img){w.bz=lim(pinch.z*k,100,400);$('cv').style.backgroundSize=w.bz+'%'}});
+const lift=ev=>{fingers.delete(ev.pointerId);if(pinch&&fingers.size<2){const e=pinch.e;pinch=null;save();e?pick(e):draw()}};
+addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+// Adobe Express: paste your API key here. The app name must match the one in Adobe's Developer Console.
+const ADOBE_KEY='',ADOBE_APP='Widget Maker';let express=null;
+function akey(){try{return ADOBE_KEY||localStorage.getItem('adobekey')||''}catch(e){return ADOBE_KEY}}
+$('ak').value=akey();
+$('aks').onclick=()=>{try{localStorage.setItem('adobekey',$('ak').value.trim());express=null;$('am').textContent='Key saved in this browser.'}catch(e){$('am').textContent='This browser couldn’t save the key.'}};
+$('lk').onclick=()=>{if(!sel){$('note').textContent='Tap an item first, then link an app.';return}$('url').scrollIntoView({block:'center'});$('url').focus()};
+function sdk(){return express||(express=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cc-embed.adobe.com/sdk/v4/CCEverywhere.js';s.onload=ok;s.onerror=no;document.head.append(s)}).then(()=>window.CCEverywhere.initialize({clientId:akey(),appName:ADOBE_APP})).catch(err=>{express=null;throw err}))}
+$('adobe').onclick=async()=>{const e=sel;if(!e||!e.img){$('am').textContent='Add a photo first.';return}if(!akey()){$('am').textContent='Adobe Express isn’t set up yet. It needs an API key.';return}$('am').textContent='Opening Adobe Express…';
+try{const {module}=await sdk();module.editImage({asset:{type:'image',name:'photo',dataType:'base64',data:e.img},intent:'remove-background'},{appVersion:'2',callbacks:{onCancel:()=>$('am').textContent='',onError:()=>$('am').textContent='Adobe Express reported a problem.',onPublish:(intent,out)=>load(out.asset[0].data,d=>{if(!orig.has(e))orig.set(e,e.img);e.img=d;e.r=0;$('am').textContent=''})}},[{id:'use',label:'Use photo',action:{target:'publish'},style:{uiType:'button'}}])}catch(err){$('am').textContent='Adobe Express couldn’t load here. It works only on your published website.'}};
+function links(){$('apps').replaceChildren(...w.els.filter(e=>e.url).map(e=>{let u=e.url.trim();if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(/^(javascript|data|vbscript):/i.test(u))return'';const a=document.createElement('a');a.className='btn';a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Open '+u.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0];return a}))}
+function zoom(k){const lim=(v,a,b)=>Math.min(b,Math.max(a,v));if(sel){const e=sel,ow=e.w,oh=e.h;e.w=lim(e.w*k,3,200);e.h=lim(e.h*k,3,200);e.s=lim(e.s*k,2,80);e.x+=(ow-e.w)/2;e.y+=(oh-e.h)/2;save();pick(e)}else if(w.img){w.bz=lim((w.bz||100)*k,100,400);save();draw()}else $('note').textContent='Tap an item first, then zoom.'}
+$('zin').onclick=()=>zoom(1.15);$('zout').onclick=()=>zoom(1/1.15);
+$('url').oninput=ev=>{if(sel){sel.url=ev.target.value;save();links()}};
+function turn(d){if(!sel){$('note').textContent='Tap an item first, then rotate.';return}sel.a=(((sel.a||0)+d+540)%360)-180;save();pick(sel)}
+$('rl').onclick=()=>turn(-15);$('rr').onclick=()=>turn(15);
+let prompter=null;addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();prompter=ev});
+$('inst').onclick=async()=>{if(prompter){prompter.prompt();prompter=null;return}$('im').textContent=!document.querySelector('link[rel=manifest]')?'This works on your published website, not inside this preview.':/iphone|ipad|ipod/i.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'Open your browser menu, then tap Add to Home screen or Install app.'};
+$('dup').onclick=()=>{const e={...sel,x:sel.x+5,y:sel.y+5};w.els.push(e);save();pick(e)};
+$('front').onclick=()=>{w.els.push(w.els.splice(w.els.indexOf(sel),1)[0]);save();draw()};
+$('del').onclick=()=>{w.els.splice(w.els.indexOf(sel),1);save();pick(null)};
+for(const k of ['name','bg','bg2','wbc','wbw'])$(k).oninput=ev=>{w[k]=ev.target.value;save();draw()};
+for(const k of ['W','H'])$(k).onchange=ev=>{w[k]=ev.target.value=size(ev.target.value);save();draw()};
+$('bgimg').onchange=ev=>{const x=w;load(ev.target.files[0],d=>x.img=d)};
+$('nobg').onclick=()=>{w.img='';save();draw()};
+$('mode').onclick=()=>{edit=!edit;$('mode').textContent=edit?'Use widget':'Keep editing';pick(null)};
+$('create').onclick=()=>{const x={id:'w'+Date.now(),name:$('nn').value||'My widget',bg:$('nc').value,W:size($('nw').value),H:size($('nh').value),img:'',els:[]};all.push(x);save();location.hash='edit-'+x.id};
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}
+function list(){$('empty').hidden=all.length>0;$('gal').replaceChildren(...all.map(x=>{const d=document.createElement('div'),c=document.createElement('div'),n=document.createElement('p'),r=document.createElement('div');d.className='card';c.className='cv';r.className='row';paint(x,c);n.textContent=`${x.name} (${x.W} × ${x.H})`;let armed=false;
+const del=btn('Delete',()=>{if(!armed){armed=true;del.textContent='Tap to confirm';return}all.splice(all.indexOf(x),1);save();list()});
+r.append(btn('Edit',()=>location.hash='edit-'+x.id),btn('Copy',()=>{all.push({...structuredClone(x),id:'w'+Date.now()});save();list()}),del);d.append(c,n,r);return d}))}
+function route(){let p=location.hash.slice(1)||'home';w=null;sel=null;
+if(p.startsWith('edit-')){w=all.find(x=>x.id===p.slice(5));p=w?'edit':'widgets'}
+if(!$(p)||$(p).tagName!=='SECTION')p='home';
+const info=['home','about','help','faq','contact','privacy','terms'];
+document.querySelectorAll('section').forEach(s=>s.hidden=info.includes(p)?!info.includes(s.id):s.id!==p);
+if(p==='widgets')list();if(p==='edit'){edit=true;$('mode').textContent='Use widget';for(const k of ['name','bg','W','H'])$(k).value=w[k];$('bg2').value=w.bg2||w.bg;$('wbc').value=w.wbc||'#14203a';$('wbw').value=w.wbw||0;draw()}if(info.includes(p)&&p!=='home'){$(p).querySelector('details').open=true;$(p).scrollIntoView()}else scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>{if(a.hash===location.hash)route()});
+setInterval(()=>document.querySelectorAll('.el').forEach(d=>{if(d.data.k==='clock')d.textContent=label(d.data)}),1000);
+route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
